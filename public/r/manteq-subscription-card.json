@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "manteq-subscription-card",
+  "type": "registry:block",
+  "title": "Subscription card",
+  "description": "The customer's plan, status and a button to Manteq's customer portal.",
+  "dependencies": [],
+  "registryDependencies": [
+    "card",
+    "button",
+    "badge"
+  ],
+  "files": [
+    {
+      "path": "registry/manteq/subscription-card.tsx",
+      "type": "registry:block",
+      "content": "import { Badge } from \"@/components/ui/badge\";\nimport { Button } from \"@/components/ui/button\";\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from \"@/components/ui/card\";\n\nexport type SubscriptionSummary = {\n  planName: string;\n  status: \"trialing\" | \"active\" | \"past_due\" | \"incomplete\" | \"canceled\";\n  amountLabel: string;\n  periodEnd: string;\n  cancelAtPeriodEnd: boolean;\n};\n\nconst STATUS: Record<SubscriptionSummary[\"status\"], { label: string; variant: \"default\" | \"secondary\" | \"destructive\" | \"outline\" }> = {\n  trialing: { label: \"Trial\", variant: \"secondary\" },\n  active: { label: \"Active\", variant: \"default\" },\n  past_due: { label: \"Payment failed\", variant: \"destructive\" },\n  incomplete: { label: \"Waiting for payment\", variant: \"outline\" },\n  canceled: { label: \"Canceled\", variant: \"outline\" },\n};\n\nexport function SubscriptionCard({ subscription, portalPath = \"/api/manteq/portal\" }: { subscription: SubscriptionSummary | null; portalPath?: string }) {\n  if (!subscription) {\n    return (\n      <Card>\n        <CardHeader>\n          <CardTitle>No subscription</CardTitle>\n          <CardDescription>Choose a plan to get started.</CardDescription>\n        </CardHeader>\n      </Card>\n    );\n  }\n  const s = STATUS[subscription.status];\n  return (\n    <Card>\n      <CardHeader>\n        <div className=\"flex items-center justify-between gap-2\">\n          <CardTitle>{subscription.planName}</CardTitle>\n          <Badge variant={subscription.cancelAtPeriodEnd ? \"outline\" : s.variant}>{subscription.cancelAtPeriodEnd ? \"Ends soon\" : s.label}</Badge>\n        </div>\n        <CardDescription>{subscription.amountLabel}</CardDescription>\n      </CardHeader>\n      <CardContent className=\"text-sm text-muted-foreground\">\n        {subscription.status === \"canceled\"\n          ? `Ended ${subscription.periodEnd}.`\n          : subscription.cancelAtPeriodEnd\n            ? `Access until ${subscription.periodEnd}. You will not be charged again.`\n            : subscription.status === \"past_due\"\n              ? \"Your last payment failed. Update your card to keep access.\"\n              : `Renews ${subscription.periodEnd}.`}\n      </CardContent>\n      <CardFooter>\n        <form action={portalPath} method=\"post\">\n          <Button type=\"submit\" variant={subscription.status === \"past_due\" ? \"default\" : \"outline\"}>\n            {subscription.status === \"past_due\" ? \"Update card\" : \"Manage billing\"}\n          </Button>\n        </form>\n      </CardFooter>\n    </Card>\n  );\n}\n",
+      "target": "components/manteq/subscription-card.tsx"
+    }
+  ]
+}

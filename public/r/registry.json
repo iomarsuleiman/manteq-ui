@@ -1,0 +1,94 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "manteq",
+  "homepage": "https://manteq.wareed.io",
+  "items": [
+    {
+      "name": "manteq-pricing-plans",
+      "type": "registry:block",
+      "title": "Pricing plans",
+      "description": "Plan cards with a subscribe button that posts to your own server route.",
+      "dependencies": [],
+      "registryDependencies": [
+        "card",
+        "button",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "registry/manteq/pricing-plans.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "manteq-subscription-card",
+      "type": "registry:block",
+      "title": "Subscription card",
+      "description": "The customer's plan, status and a button to Manteq's customer portal.",
+      "dependencies": [],
+      "registryDependencies": [
+        "card",
+        "button",
+        "badge"
+      ],
+      "files": [
+        {
+          "path": "registry/manteq/subscription-card.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "manteq-entitlement-gate",
+      "type": "registry:block",
+      "title": "Entitlement gate",
+      "description": "Show a feature only when your server says the customer has it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "card",
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/manteq/entitlement-gate.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "manteq-usage-meter",
+      "type": "registry:block",
+      "title": "Usage meter",
+      "description": "Usage this period against the plan's limit.",
+      "dependencies": [],
+      "registryDependencies": [
+        "card",
+        "progress"
+      ],
+      "files": [
+        {
+          "path": "registry/manteq/usage-meter.tsx",
+          "type": "registry:block"
+        }
+      ]
+    },
+    {
+      "name": "manteq-routes",
+      "type": "registry:lib",
+      "title": "Billing server routes",
+      "description": "Checkout and portal routes that keep your secret key on the server.",
+      "dependencies": [
+        "@manteq/sdk",
+        "server-only"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/manteq/manteq-routes.ts",
+          "type": "registry:lib"
+        }
+      ]
+    }
+  ]
+}

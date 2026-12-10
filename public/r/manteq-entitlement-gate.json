@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "manteq-entitlement-gate",
+  "type": "registry:block",
+  "title": "Entitlement gate",
+  "description": "Show a feature only when your server says the customer has it.",
+  "dependencies": [],
+  "registryDependencies": [
+    "card",
+    "button"
+  ],
+  "files": [
+    {
+      "path": "registry/manteq/entitlement-gate.tsx",
+      "type": "registry:block",
+      "content": "import type { ReactNode } from \"react\";\n\nimport { Button } from \"@/components/ui/button\";\nimport { Card, CardDescription, CardFooter, CardHeader, CardTitle } from \"@/components/ui/card\";\n\nexport function EntitlementGate({ allowed, children, feature, upgradeHref = \"/pricing\" }: { allowed: boolean; children: ReactNode; feature: string; upgradeHref?: string }) {\n  if (allowed) return <>{children}</>;\n  return (\n    <Card data-locked-feature={feature}>\n      <CardHeader>\n        <CardTitle>Upgrade to use this</CardTitle>\n        <CardDescription>Your plan does not include {feature}.</CardDescription>\n      </CardHeader>\n      <CardFooter>\n        <Button asChild>\n          <a href={upgradeHref}>See plans</a>\n        </Button>\n      </CardFooter>\n    </Card>\n  );\n}\n",
+      "target": "components/manteq/entitlement-gate.tsx"
+    }
+  ]
+}

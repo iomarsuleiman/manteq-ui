@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "manteq-pricing-plans",
+  "type": "registry:block",
+  "title": "Pricing plans",
+  "description": "Plan cards with a subscribe button that posts to your own server route.",
+  "dependencies": [],
+  "registryDependencies": [
+    "card",
+    "button",
+    "badge"
+  ],
+  "files": [
+    {
+      "path": "registry/manteq/pricing-plans.tsx",
+      "type": "registry:block",
+      "content": "import { Badge } from \"@/components/ui/badge\";\nimport { Button } from \"@/components/ui/button\";\nimport { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from \"@/components/ui/card\";\n\nexport type Plan = {\n  priceId: string;\n  name: string;\n  description?: string;\n  priceLabel: string;\n  features: string[];\n  highlighted?: boolean;\n  cta?: string;\n};\n\nexport function PricingPlans({ plans, checkoutPath = \"/api/manteq/checkout\", badge = \"Popular\" }: { plans: Plan[]; checkoutPath?: string; badge?: string }) {\n  return (\n    <div className=\"grid gap-4 sm:grid-cols-2 lg:grid-cols-3\">\n      {plans.map((p) => (\n        <Card key={p.priceId} data-plan={p.priceId} className={p.highlighted ? \"border-primary shadow-md\" : undefined}>\n          <CardHeader>\n            <div className=\"flex items-center justify-between gap-2\">\n              <CardTitle>{p.name}</CardTitle>\n              {p.highlighted && <Badge>{badge}</Badge>}\n            </div>\n            {p.description && <CardDescription>{p.description}</CardDescription>}\n          </CardHeader>\n          <CardContent className=\"grid gap-4\">\n            <p className=\"text-2xl font-semibold tabular-nums\">{p.priceLabel}</p>\n            <ul className=\"grid gap-1.5 text-sm text-muted-foreground\">\n              {p.features.map((f) => (\n                <li key={f}>{f}</li>\n              ))}\n            </ul>\n          </CardContent>\n          <CardFooter>\n            <form action={checkoutPath} method=\"post\" className=\"w-full\">\n              <input type=\"hidden\" name=\"price_id\" value={p.priceId} />\n              <Button type=\"submit\" className=\"w-full\" variant={p.highlighted ? \"default\" : \"outline\"}>\n                {p.cta ?? \"Subscribe\"}\n              </Button>\n            </form>\n          </CardFooter>\n        </Card>\n      ))}\n    </div>\n  );\n}\n",
+      "target": "components/manteq/pricing-plans.tsx"
+    }
+  ]
+}

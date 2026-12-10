@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "manteq-routes",
+  "type": "registry:lib",
+  "title": "Billing server routes",
+  "description": "Checkout and portal routes that keep your secret key on the server.",
+  "dependencies": [
+    "@manteq/sdk",
+    "server-only"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/manteq/manteq-routes.ts",
+      "type": "registry:lib",
+      "content": "import \"server-only\";\n\nimport { Manteq } from \"@manteq/sdk\";\n\nconst manteq = () => new Manteq({ apiKey: process.env.MANTEQ_API_KEY! });\n\nexport function checkoutRoute(opts: { allowedPriceIds: string[]; successUrl: string; currentUser: (req: Request) => Promise<{ id: string; email: string } | null> }) {\n  return async (req: Request) => {\n    const form = await req.formData();\n    const priceId = String(form.get(\"price_id\") ?? \"\");\n    if (!opts.allowedPriceIds.includes(priceId)) return new Response(\"Unknown plan\", { status: 400 });\n    const user = await opts.currentUser(req);\n    const checkout = await manteq().checkouts.create({ price_id: priceId, success_url: opts.successUrl, ...(user ? { customer_reference: user.id, customer_email: user.email } : {}) });\n    return Response.redirect(String((checkout as { url: string }).url), 303);\n  };\n}\n\nexport function portalRoute(opts: { returnUrl: string; currentCustomer: (req: Request) => Promise<string | null> }) {\n  return async (req: Request) => {\n    const customerId = await opts.currentCustomer(req);\n    if (!customerId) return new Response(\"Sign in first\", { status: 401 });\n    const session = await manteq().customerPortal.createSession({ customer_id: customerId, return_url: opts.returnUrl });\n    return Response.redirect(session.url, 303);\n  };\n}\n",
+      "target": "lib/manteq-routes.ts"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "manteq-usage-meter",
+  "type": "registry:block",
+  "title": "Usage meter",
+  "description": "Usage this period against the plan's limit.",
+  "dependencies": [],
+  "registryDependencies": [
+    "card",
+    "progress"
+  ],
+  "files": [
+    {
+      "path": "registry/manteq/usage-meter.tsx",
+      "type": "registry:block",
+      "content": "import { Card, CardContent, CardDescription, CardHeader, CardTitle } from \"@/components/ui/card\";\nimport { Progress } from \"@/components/ui/progress\";\n\nexport function UsageMeter({ label, used, limit, unit = \"\" }: { label: string; used: number; limit: number | null; unit?: string }) {\n  const pct = limit && limit > 0 ? Math.min(100, Math.round((used / limit) * 100)) : 0;\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle className=\"text-base\">{label}</CardTitle>\n        <CardDescription className=\"tabular-nums\">\n          {used.toLocaleString(\"en-US\")}\n          {limit === null ? ` ${unit} (unlimited)` : ` / ${limit.toLocaleString(\"en-US\")} ${unit}`}\n        </CardDescription>\n      </CardHeader>\n      {limit !== null && (\n        <CardContent>\n          <Progress value={pct} aria-label={`${label}: ${pct}% used`} />\n        </CardContent>\n      )}\n    </Card>\n  );\n}\n",
+      "target": "components/manteq/usage-meter.tsx"
+    }
+  ]
+}
